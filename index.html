@@ -1175,6 +1175,7 @@
   for (const id of ['edit-rarity','edit-pack','edit-crown']) byId(id).addEventListener('change',updateDraftAvailability);
   byId('export').disabled = !catalog.length;
   byId('export').addEventListener('click',() => {
+    if (saveNote()) render();
     const pets = catalog.map(original => {
       const pet = current(original.id);
       return { id: pet.id, num: pet.num ?? null, catalogName: original.name, name: pet.name, rarity: pet.rarity || null,
